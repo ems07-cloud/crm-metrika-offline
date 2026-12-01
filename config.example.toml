@@ -1,0 +1,27 @@
+# Скопируйте в config.toml и заполните. Секреты можно не писать в файл, а задать переменными
+# окружения: METRIKA_TOKEN, AMO_SECRET, B24_WEBHOOK_URL, B24_APP_TOKEN.
+
+db_path = "conversions.sqlite3"
+max_attempts = 5            # после стольких неудачных отправок конверсия помечается ошибкой
+
+[metrika]
+counter_id = "12345678"     # номер счётчика
+token = ""                  # OAuth-токен с правом metrika:write
+client_id_type = "CLIENT_ID"   # CLIENT_ID | USER_ID | YCLID — что именно лежит в поле сделки
+
+[amocrm]
+secret = "придумайте-длинную-строку"   # адрес веб-хука: https://ваш-сервер/hook/amocrm/<secret>
+client_id_field_id = 777001            # id поля сделки, куда форма сайта пишет ClientID Метрики
+
+[amocrm.stages]             # id статуса воронки = идентификатор цели в Метрике
+142 = "deal_won"            # «Успешно реализовано»
+61500 = "invoice_sent"
+
+[bitrix24]
+webhook_url = "https://example.bitrix24.ru/rest/1/xxxxxxxx"   # входящий веб-хук с правом crm
+app_token = ""              # токен исходящего веб-хука (событие «Обновление сделки»)
+client_id_field = "UF_CRM_YM_CLIENT_ID"
+
+[bitrix24.stages]           # STAGE_ID = идентификатор цели в Метрике
+WON = "deal_won"
+PREPAYMENT_INVOICE = "invoice_sent"

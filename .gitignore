@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.sqlite3
+config.toml
+.env
+.pytest_cache/
